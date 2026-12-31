@@ -1,0 +1,8 @@
+{
+  "appId": "in.techcoderbit.tem",
+  "appName": "TEM Manager",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Business Expense & Income Manager (TEM)",
+  "short_name": "TEM Manager",
+  "description": "Android-first Telecom Expense Manager with OCR, Duplicate Detection, Web-Scraped Plan Verification, and AI Analytics by TechcoderBit",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "orientation": "portrait"
+}

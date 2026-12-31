@@ -1,0 +1,13 @@
+node_modules/
+dist/
+backend/data/
+backend/uploads/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.DS_Store
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
