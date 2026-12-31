@@ -2,6 +2,10 @@ node_modules/
 dist/
 backend/data/
 backend/uploads/
+python_backend/data/
+__pycache__/
+.pytest_cache/
+*.pyc
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
