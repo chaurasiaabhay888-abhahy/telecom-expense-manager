@@ -19,7 +19,9 @@ const SOURCES = {
   Jio: 'https://www.gadgets360.com/mobile-recharge-plans/jio-prepaid',
   Airtel: 'https://www.gadgets360.com/mobile-recharge-plans/airtel-prepaid',
   Vi: 'https://www.gadgets360.com/mobile-recharge-plans/vi-prepaid',
-  BSNL: 'https://www.gadgets360.com/mobile-recharge-plans/bsnl-prepaid'
+  BSNL: 'https://www.gadgets360.com/mobile-recharge-plans/bsnl-prepaid',
+  'Jio Data': 'https://www.gadgets360.com/mobile-recharge-plans/jio-prepaid-data',
+  'Airtel Roaming': 'https://www.gadgets360.com/mobile-recharge-plans/airtel-prepaid-international-roaming'
 };
 
 // Baseline verified plans used as fallback if target site blocks automated requests
@@ -48,6 +50,14 @@ const FALLBACK_PLANS = {
     { operator: 'BSNL', price: 199, validity: '30 Days', data_benefit: '2 GB/Day', description: 'Unlimited Calls + 100 SMS/day' },
     { operator: 'BSNL', price: 397, validity: '150 Days', data_benefit: '2 GB/Day (30d)', description: 'Long Validity Backup SIM Plan' },
     { operator: 'BSNL', price: 599, validity: '84 Days', data_benefit: '3 GB/Day', description: 'Work From Anywhere High Data' }
+  ],
+  'Jio Data': [
+    { operator: 'Jio', price: 19, validity: '1 Day', data_benefit: '1 GB', description: '1 Day Data Booster Pack' },
+    { operator: 'Jio', price: 69, validity: '7 Days', data_benefit: '6 GB', description: '7-Day Field Data Add-On' }
+  ],
+  'Airtel Roaming': [
+    { operator: 'Airtel', price: 649, validity: '1 Day', data_benefit: '500 MB + 100 Mins', description: 'International Roaming Pack' },
+    { operator: 'Airtel', price: 2999, validity: '10 Days', data_benefit: '5 GB + 100 Mins', description: '10-Day Business Travel Roaming' }
   ]
 };
 
@@ -120,14 +130,18 @@ export async function scrapeOperatorPlans(operator = 'all') {
       scraped = (FALLBACK_PLANS[op] || []).map((p) => ({ ...p, source_url: url }));
     }
 
-    // Persist latest plans for this operator in SQLite
-    db.prepare('DELETE FROM scraped_plans WHERE operator = ?').run(op);
+    const normalizedOp = op.startsWith('Jio') ? 'Jio' : op.startsWith('Airtel') ? 'Airtel' : op;
+    // Persist latest plans for this operator/category in SQLite
+    if (op === normalizedOp) {
+      db.prepare('DELETE FROM scraped_plans WHERE operator = ?').run(normalizedOp);
+    }
     const ins = db.prepare(`
       INSERT INTO scraped_plans (operator, price, validity, data_benefit, description, source_url)
       VALUES (?, ?, ?, ?, ?, ?)
     `);
     for (const p of scraped) {
-      ins.run(p.operator, p.price, p.validity, p.data_benefit, p.description, p.source_url);
+      p.operator = normalizedOp;
+      ins.run(normalizedOp, p.price, p.validity, p.data_benefit, p.description, p.source_url);
     }
 
     results.push(...scraped);

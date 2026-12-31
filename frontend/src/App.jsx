@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   LayoutDashboard, Receipt, Globe, Users, LogOut, Plus, Smartphone,
   Monitor, Download, Check, X, AlertTriangle, Trash2, Sparkles,
-  TrendingDown, TrendingUp, Wallet, ShieldAlert, Wifi, WifiOff, RefreshCw, FileSpreadsheet
+  TrendingDown, TrendingUp, Wallet, ShieldAlert, Wifi, WifiOff, RefreshCw, FileSpreadsheet, Cpu
 } from 'lucide-react';
 import { api, getToken, setToken } from './api';
 import { getOfflineQueue, syncOfflineQueue } from './offlineQueue';
@@ -10,6 +10,7 @@ import LoginScreen from './components/LoginScreen';
 import { MonthlyBarChart, OperatorBreakdown } from './components/Charts';
 import OcrScannerModal from './components/OcrScannerModal';
 import PlansExplorer from './components/PlansExplorer';
+import OnlineIntelTab from './components/OnlineIntelTab';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -149,6 +150,9 @@ export default function App() {
           <button className={`nav-item ${tab === 'plans' ? 'active' : ''}`} onClick={() => setTab('plans')}>
             <Globe size={17} /> Scraped Plans
           </button>
+          <button className={`nav-item ${tab === 'intel' ? 'active' : ''}`} onClick={() => setTab('intel')}>
+            <Cpu size={17} /> Online Intel Tools
+          </button>
           {isAdmin && (
             <button className={`nav-item ${tab === 'team' ? 'active' : ''}`} onClick={() => setTab('team')}>
               <Users size={17} /> Team Budgets
@@ -177,6 +181,7 @@ export default function App() {
                 {tab === 'dashboard' && (isAdmin ? 'Admin Command Center' : 'My Telecom Expenses')}
                 {tab === 'transactions' && 'Expense & Income Ledger'}
                 {tab === 'plans' && 'Web-Scraped Tariff Explorer'}
+                {tab === 'intel' && 'Online Intel & Reconciliation Tools'}
                 {tab === 'team' && 'Team Telecom Budgets'}
               </div>
             </div>
@@ -673,6 +678,16 @@ export default function App() {
             )}
 
             {tab === 'plans' && <PlansExplorer />}
+
+            {tab === 'intel' && (
+              <OnlineIntelTab
+                isAdmin={isAdmin}
+                onImported={() => {
+                  showToast('Bill auto-imported for Finance Review');
+                  refreshData();
+                }}
+              />
+            )}
 
             {tab === 'team' && isAdmin && (
               <div className="insight-list">

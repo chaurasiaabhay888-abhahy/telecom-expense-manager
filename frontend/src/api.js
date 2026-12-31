@@ -66,5 +66,14 @@ export const api = {
 
   getUsers: () => request('/api/users'),
   updateUserBudget: (id, monthlyBudget) =>
-    request(`/api/users/${id}/budget`, { method: 'PATCH', body: JSON.stringify({ monthlyBudget }) })
+    request(`/api/users/${id}/budget`, { method: 'PATCH', body: JSON.stringify({ monthlyBudget }) }),
+
+  phoneLookup: (phone) =>
+    request('/api/intel/phone-lookup', { method: 'POST', body: JSON.stringify({ phone }) }),
+  verifyGstin: (gstin) =>
+    request('/api/intel/gstin-verify', { method: 'POST', body: JSON.stringify({ gstin }) }),
+  utrCrosscheck: (csvText) =>
+    request('/api/intel/utr-crosscheck', { method: 'POST', body: JSON.stringify({ csvText }) }),
+  importEmailBill: (rawEmailText) =>
+    request('/api/intel/email-bill-import', { method: 'POST', body: JSON.stringify({ rawEmailText }) })
 };

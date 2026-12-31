@@ -139,4 +139,37 @@ test('End-to-end auth, OCR text extraction, duplicate detection, and analytics',
 
   const plans = await fetch(`${baseUrl}/api/plans?operator=Jio`, { headers: adminHeaders }).then((r) => r.json());
   assert.ok(plans.plans.length >= 4);
+
+  // 7. Online Intel tools: Phone lookup, GSTIN verify, Bank UTR cross-check, Email bill import
+  const phoneRes = await fetch(`${baseUrl}/api/intel/phone-lookup`, {
+    method: 'POST',
+    headers: adminHeaders,
+    body: JSON.stringify({ phone: '9415011223' })
+  }).then((r) => r.json());
+  assert.equal(phoneRes.valid, true);
+  assert.equal(phoneRes.operator, 'BSNL');
+  assert.equal(phoneRes.circle, 'UP East');
+
+  const gstinRes = await fetch(`${baseUrl}/api/intel/gstin-verify`, {
+    method: 'POST',
+    headers: adminHeaders,
+    body: JSON.stringify({ gstin: '27AABCR1718E1Z5' })
+  }).then((r) => r.json());
+  assert.equal(gstinRes.valid, true);
+  assert.equal(gstinRes.stateName, 'Maharashtra');
+
+  const utrRes = await fetch(`${baseUrl}/api/intel/utr-crosscheck`, {
+    method: 'POST',
+    headers: adminHeaders,
+    body: JSON.stringify({ csvText: 'UTR,Amount,Date\nUTR436198204511,719,2026-12-05' })
+  }).then((r) => r.json());
+  assert.ok(utrRes.matched.length >= 1);
+
+  const emailRes = await fetch(`${baseUrl}/api/intel/email-bill-import`, {
+    method: 'POST',
+    headers: adminHeaders,
+    body: JSON.stringify({ rawEmailText: 'JioFiber Invoice\nAccount: 9988776655\nGSTIN: 27AABCR1718E1Z5\nPaid ₹1178\nTxn ID: JIOFIB99887766\nDate: 2026-12-31' })
+  }).then((r) => r.json());
+  assert.equal(emailRes.imported, true);
+  assert.equal(emailRes.gstin, '27AABCR1718E1Z5');
 });

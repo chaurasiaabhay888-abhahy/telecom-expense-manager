@@ -11,6 +11,7 @@ import { computeImageHash, detectDuplicate } from './duplicateDetector.js';
 import { buildAnalyticsDashboard } from './analytics.js';
 import { getStoredPlans, scrapeOperatorPlans } from './planScraper.js';
 import { computePerceptualHash, evaluateFraudRisk } from './fraudEngine.js';
+import { lookupMobileCircle, verifyGstin, crossCheckUtrStatement, importBillFromEmailText } from './onlineIntel.js';
 
 const UPLOAD_DIR = path.resolve(process.cwd(), 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -423,6 +424,27 @@ app.post('/api/plans/scrape', requireAuth, async (req, res) => {
     console.error('Plan scraping failed:', err);
     res.status(500).json({ error: 'Failed to scrape telecom plans' });
   }
+});
+
+// --- ONLINE INTEL TOOLS (PHONE, GSTIN, BANK UTR, EMAIL BILL) ---
+app.post('/api/intel/phone-lookup', requireAuth, (req, res) => {
+  res.json(lookupMobileCircle(req.body?.phone));
+});
+
+app.post('/api/intel/gstin-verify', requireAuth, async (req, res) => {
+  const result = await verifyGstin(req.body?.gstin);
+  res.json(result);
+});
+
+app.post('/api/intel/utr-crosscheck', requireAuth, requireAdmin, (req, res) => {
+  const result = crossCheckUtrStatement(req.body?.csvText);
+  res.json(result);
+});
+
+app.post('/api/intel/email-bill-import', requireAuth, (req, res) => {
+  const result = importBillFromEmailText(req.body?.rawEmailText, req.user.id);
+  if (!result.imported) return res.status(400).json(result);
+  res.status(201).json(result);
 });
 
 // --- ANALYTICS & USERS ---
