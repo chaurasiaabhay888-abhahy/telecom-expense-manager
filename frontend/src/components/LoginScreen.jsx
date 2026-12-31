@@ -48,7 +48,7 @@ export default function LoginScreen({ onSuccess }) {
       <div className="auth-card">
         <div className="techfest-pill">
           <Smartphone size={13} />
-          Krevo Techfest · Stall S-20 · TechcoderBit
+          TechcoderBit · Enterprise TEM
         </div>
         <h1 className="auth-title">Business Expense & Income Manager</h1>
         <p className="auth-sub">
@@ -102,7 +102,7 @@ export default function LoginScreen({ onSuccess }) {
         </div>
 
         <div className="demo-box">
-          <div className="demo-box-title">1-Click Techfest Demo Accounts</div>
+          <div className="demo-box-title">1-Click Demo Accounts</div>
           <div className="demo-btns">
             <button type="button" className="btn btn-secondary btn-sm" onClick={() => quickLogin('admin@techcoderbit.in', 'admin123')} disabled={loading}>
               <ShieldCheck size={14} color="#eab308" /> Admin Portal

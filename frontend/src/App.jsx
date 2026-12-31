@@ -137,7 +137,7 @@ export default function App() {
               <Smartphone size={18} color="#eab308" />
               TEM Manager
             </div>
-            <div className="brand-sub">Krevo Techfest · Stall S-20</div>
+            <div className="brand-sub">Telecom Expense Intelligence</div>
           </div>
 
           <button className={`nav-item ${tab === 'dashboard' ? 'active' : ''}`} onClick={() => setTab('dashboard')}>

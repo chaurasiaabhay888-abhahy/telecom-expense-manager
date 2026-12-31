@@ -167,7 +167,7 @@ export default function OcrScannerModal({ onClose, onCreated, offlineMode = fals
 
         <div style={{ marginBottom: 12 }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 6, textTransform: 'uppercase' }}>
-            60-Second Live Stress Test Presets (Stall S-20)
+            60-Second Live Stress Test Presets
           </div>
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             {STRESS_TEST_CASES.map((tc) => (

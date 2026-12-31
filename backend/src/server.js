@@ -29,8 +29,7 @@ app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
     service: 'Business Expense & Income Manager (TEM)',
-    team: 'TechcoderBit · Buddha Institute of Technology GIDA Gorakhpur (AKTU)',
-    stall: 'Krevo Techfest S-20'
+    team: 'TechcoderBit · Buddha Institute of Technology GIDA Gorakhpur (AKTU)'
   });
 });
 
