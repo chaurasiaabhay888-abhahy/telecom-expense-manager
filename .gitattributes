@@ -1,0 +1,2 @@
+frontend/** linguist-vendored
+*.ipynb linguist-detectable=true

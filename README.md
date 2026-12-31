@@ -21,7 +21,6 @@ An **AI-Powered Telecom & Business Expense Intelligence** platform designed to a
 - `notebook.ipynb` — **Jupyter Notebook** for EDA & 50-Employee ROI modeling
 - `streamlit_app.py` — **Python Streamlit** dashboard
 - `frontend/` — React + Vite mobile-first UI & Capacitor Android project
-- `backend/` — Alternative Node.js + Express + Tesseract.js backend
 
 ## Quick Start (Python Stack)
 
